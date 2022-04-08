@@ -27,3 +27,27 @@ JavaScript 采用词法作用域，也就是静态作用域。
 执行 foo 函数，依然是从 foo 函数内部查找是否有局部变量 value。如果没有，就从调用函数的作用域，也就是 bar 函数内部查找 value 变量，所以结果会打印 2。
 
 因为 JavaScript 采用的是静态作用域，所以这个例子的结果是 1。
+
+## 思考题
+```js
+  var scope = 'global scope'
+  function checkScope(){
+    var scope = 'local scope'
+    function f(){
+      return scope
+    }
+    return f()
+  }
+  checkScope()
+```
+```js
+  var scope = 'global scope'
+  function checkScope(){
+    var scope = 'local scope'
+    function f(){
+      return scope
+    }
+    return f
+  }
+  checkScope()()
+```
